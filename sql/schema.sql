@@ -64,3 +64,19 @@ CREATE TABLE IF NOT EXISTS player_game_stats (
     CONSTRAINT fk_stats_player
         FOREIGN KEY (player_id) REFERENCES players(player_id)
 );
+
+UPDATE players SET is_active = 0 WHERE player_id = '014163';
+
+select * from games
+select * from player_game_stats
+select * from players
+
+SELECT butler_played, COUNT(*) AS games_count
+FROM games
+GROUP BY butler_played;
+
+SELECT g.game_id, g.opponent, g.czv_score, SUM(s.points) AS sum_player_pts
+FROM games g
+JOIN player_game_stats s ON g.game_id = s.game_id
+GROUP BY g.game_id, g.opponent, g.czv_score
+HAVING g.czv_score <> SUM(s.points);
